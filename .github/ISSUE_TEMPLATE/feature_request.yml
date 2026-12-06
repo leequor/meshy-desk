@@ -1,0 +1,15 @@
+name: Feature request
+description: Describe a concrete workflow that Meshy Desk could support.
+body:
+  - type: textarea
+    id: workflow
+    attributes:
+      label: Workflow and expected outcome
+      description: What are you trying to accomplish, and what currently gets in the way?
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Current workaround
+      description: Include advertised Meshy capability names when relevant. Omit account identifiers and credentials.

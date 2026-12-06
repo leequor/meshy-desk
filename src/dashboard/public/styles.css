@@ -1,0 +1,110 @@
+:root{font-family:"Segoe UI",system-ui,-apple-system,BlinkMacSystemFont,sans-serif;color:#edf3f4;background:#0b1115;font-synthesis:none;text-rendering:optimizeLegibility;--muted:#a4b3ba;--line:#253239;--teal:#8ee2cb;--panel:#111a1f;--panel-hi:#172329;--mono:Consolas,"Cascadia Mono",ui-monospace,monospace;color-scheme:dark;scrollbar-color:#47665c #111a1f}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-width:0;background:radial-gradient(ellipse 55% 34% at 50% -4%,#17352e55,transparent 76%),#0b1115}
+::selection{background:#8ee2cb;color:#0b1115}
+button,input,a{touch-action:manipulation}
+button,input{font:inherit}
+button:disabled{cursor:default;opacity:.45}
+a{color:var(--teal);text-underline-offset:4px}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+.shell{max-width:1100px;margin:auto;padding:0 38px}
+.topbar{height:78px;border-bottom:1px solid #ffffff12;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;gap:11px;align-items:center;color:#f0f6f4;text-decoration:none;font-size:16px;font-weight:700;letter-spacing:-.45px;min-height:44px}
+.brand-mark{width:30px;height:30px;border:1px solid #88d9c055;border-radius:10px;display:grid;place-items:center;color:#a0f0d6;background:#8ce2ca13;font:500 14px var(--mono)}
+.brand-light{color:#a1b1ad;font-weight:500}
+.local-indicator,.eyebrow{font:500 11px var(--mono);letter-spacing:1.45px;color:#a1b9b2}
+.local-indicator{display:flex;align-items:center;gap:9px;color:#a1b4ad}
+.pulse{width:7px;height:7px;border-radius:99px;background:#8ee2cb;flex:none}
+.intro{padding:73px 0 65px;max-width:680px}
+.intro .eyebrow{margin-bottom:22px}
+.intro h1{font-size:clamp(40px,7vw,69px);line-height:1.05;letter-spacing:-.04em;margin:0;font-weight:600;text-wrap:balance}
+.intro h1 span{color:#91e3c8}
+.lede{color:#a6b3b4;font-size:16px;line-height:1.75;max-width:570px;margin:22px 0}
+.intro-meta{font-size:12px;line-height:1.65;color:#a1b2aa;display:flex;align-items:center;gap:10px}
+.lock-icon{width:12px;height:10px;border:1px solid #9fe4cc;border-radius:2px;position:relative;flex:none;margin-top:3px}
+.lock-icon::before{content:"";position:absolute;width:8px;height:7px;left:1px;top:-7px;border:1px solid #9fe4cc;border-bottom:0;border-radius:5px 5px 0 0}
+.account-section,.downloads-section,.tasks-section{padding:30px 0 40px;border-top:1px solid #ffffff16;scroll-margin-top:20px}
+.section-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:19px}
+.section-heading .eyebrow{margin-bottom:9px}
+.section-heading h2{font-size:23px;letter-spacing:-.03em;margin:0;font-weight:600}
+.count{vertical-align:3px;margin-left:6px;padding:3px 7px;border:1px solid #3b4f55;border-radius:20px;font:11px var(--mono);color:#b4c3bc}
+.button{min-height:44px;border-radius:8px;padding:10px 13px;font:600 13px "Segoe UI",system-ui,sans-serif;cursor:pointer;transition:background .16s,border-color .16s;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;text-align:center}
+.button-quiet{background:#121b20;border:1px solid #34464b;color:#c4cecb}
+.button-quiet:hover:enabled,.button-quiet[href]:hover{background:#1a272b;border-color:#607970}
+.button-primary{background:#8fe2ca;color:#0a1713;border:1px solid #9af0d7;font-weight:700}
+.button-primary:hover:enabled{background:#a4f0d8}
+.account-list{display:grid;gap:10px}
+.account-card{min-width:0;min-height:100px;border:1px solid #26343a;border-radius:12px;background:linear-gradient(110deg,#131d22,#10171b 62%);display:grid;grid-template-columns:36px minmax(130px,1fr) minmax(120px,.7fr);align-items:center;gap:12px 15px;padding:17px}
+.account-card.disabled{border-style:dashed}
+.order-badge{width:36px;height:36px;border-radius:11px;border:1px solid #34453f;background:#162820;color:#9ce0c6;display:grid;place-items:center;font:12px var(--mono)}
+.account-identity{min-width:0}
+.account-name{font-weight:600;font-size:15px;overflow-wrap:anywhere;unicode-bidi:plaintext}
+.account-state{display:flex;align-items:center;gap:7px;font:11px var(--mono);line-height:1.5;color:#a4b3b0;margin-top:7px}
+.state-dot{width:6px;height:6px;border-radius:50%;background:#829f91;flex:none}
+.state-connected .state-dot{background:#8ee2cb}
+.state-reauth_required .state-dot{background:#e5a078}
+.state-connecting .state-dot{background:#e5c580}
+.balance{min-width:0;text-align:right;font-variant-numeric:tabular-nums}
+.balance strong{display:block;font:500 16px var(--mono);letter-spacing:-.3px;overflow-wrap:anywhere}
+.balance small{display:block;color:#a3b0b5;font:11px/1.6 var(--mono);margin-top:5px}
+.account-actions{display:flex;gap:4px;flex-wrap:wrap;grid-column:2/-1;justify-content:flex-start}
+.icon-button{min-width:44px;min-height:44px;padding:8px 10px;border-radius:7px;border:1px solid transparent;background:transparent;color:#b2c2be;cursor:pointer;font-size:12px;font-weight:500}
+.icon-button:hover:enabled{background:#202c30;color:#e9f4ef;border-color:#354348}
+.icon-button.button-danger{color:#edb1a7}
+.reconnect-button{color:#f2cd9d;border-color:#6a583c;background:#342c20}
+.add-card{margin-top:15px;min-height:90px;padding:16px;border:1px dashed #3a534c;border-radius:12px;background:#10201c66;display:flex;align-items:center;gap:13px;flex-wrap:wrap}
+.add-symbol{width:34px;height:34px;border-radius:10px;background:#1c3730;position:relative;flex:none}
+.add-symbol::before,.add-symbol::after{content:"";position:absolute;left:10px;top:16px;width:14px;height:2px;background:#9be6cb}
+.add-symbol::after{transform:rotate(90deg)}
+.add-copy{display:flex;flex:1 1 200px;flex-direction:column;gap:5px;margin-right:auto;min-width:0}
+.add-copy strong{font-size:14px;font-weight:600}
+.add-copy span{font-size:12px;line-height:1.6;color:#a6b5b0}
+.add-card input{height:44px;width:180px;min-width:0;padding:0 10px;background:#0b1316;border:1px solid #405653;border-radius:7px;color:#edf3f4;font:14px "Segoe UI",system-ui,sans-serif;caret-color:var(--teal)}
+.add-card input::placeholder{color:#9aaba7}
+.alias-card{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;margin-top:14px;padding:16px;border:1px solid #26343a;border-radius:9px;background:#11191d;font-size:13px;color:#c4cecb}
+.alias-address{display:flex;align-items:center;gap:4px;flex-wrap:wrap;min-width:0}
+.alias-address input{min-width:0;width:140px;max-width:100%;min-height:44px;padding:0 8px;background:#0b1316;border:1px solid #405653;border-radius:7px;color:#edf3f4;font-size:16px;caret-color:var(--teal)}
+.alias-address input::placeholder{color:#9aaba7}
+.alias-card p{flex-basis:100%;margin:0;color:#a5b5af;font-size:12px;line-height:1.7}
+.rotation-note{font-size:12px;line-height:1.7;color:#a5b5af;display:flex;align-items:center;gap:9px;margin:18px 2px 0}
+.note-dot{width:5px;height:5px;border-radius:50%;background:#8ee2cb;flex:none}
+.tasks-section{padding-bottom:26px}
+.task-list{display:grid;gap:8px}
+.task-card{display:flex;flex-wrap:wrap;align-items:center;gap:14px;min-width:0;padding:13px 15px;border:1px solid #26343a;border-radius:10px;background:#11191d}
+.task-copy{min-width:0;flex:1}
+.task-copy strong{display:block;font-size:14px;overflow-wrap:anywhere}
+.task-copy span{display:block;font:11px/1.7 var(--mono);color:#a6b6af;margin-top:5px;overflow-wrap:anywhere;unicode-bidi:plaintext}
+.task-status{font:11px/1.6 var(--mono);color:#9be1c8;overflow-wrap:anywhere;max-width:150px}
+.empty-tasks{margin:0;padding:18px;color:#a7b9b0;font-size:14px;line-height:1.7;border:1px dashed #29373a;border-radius:9px}
+.downloads-section{padding-bottom:28px}
+.download-toggle{display:flex;align-items:center;gap:10px;min-height:44px;color:#c4cecb;font-size:13px;cursor:pointer}
+.download-toggle input{width:18px;height:18px;accent-color:#8ee2cb}
+.download-note,.download-summary{color:#a5b5af;font-size:12px;line-height:1.7;margin:0 0 12px}
+.download-destination{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 14px;border:1px solid #26343a;border-radius:9px;background:#11191d;font-size:12px;color:#a6b6af}
+.download-destination code,.download-file code{color:#d5e3dc;font:11px/1.6 var(--mono);overflow-wrap:anywhere;unicode-bidi:plaintext}
+.download-destination code{flex:1;min-width:180px}
+.download-destination input{flex:1 1 220px;min-width:0;max-width:100%;min-height:44px;padding:0 10px;background:#0b1316;border:1px solid #405653;border-radius:7px;color:#edf3f4;font:16px "Segoe UI",system-ui,sans-serif;caret-color:var(--teal)}
+#capture-folder-help{margin:8px 2px 12px}
+.download-summary{margin:12px 2px 0}
+.download-details{display:grid;gap:5px;flex:1 1 100%;padding:10px 0 0;border-top:1px solid #ffffff12;color:#a6b6af;font-size:12px;line-height:1.6;overflow-wrap:anywhere}
+.download-details strong{color:#cbe1d5;font-weight:600}
+.download-file{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.download-file a{font-size:12px}
+.section-error,.sign-in-panel{margin:0 0 16px;padding:14px 16px;border:1px solid #735048;border-radius:9px;background:#2b1b1b;color:#f2c5bd;font-size:14px;line-height:1.6;overflow-wrap:anywhere}
+.section-error{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.section-error span{flex:1 1 200px}
+.sign-in-panel{margin-top:16px;background:#192820;border-color:#47674f;color:#c7e8d5}
+.sign-in-panel p{margin:0 0 10px}
+footer{padding:22px 0 34px;border-top:1px solid #ffffff12;display:flex;justify-content:space-between;gap:20px;color:#a0b1a9;font:11px/1.6 var(--mono);letter-spacing:.3px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);padding:12px 16px;border:1px solid #587363;border-radius:9px;background:#18231f;color:#d8e8e0;font-size:14px;line-height:1.6;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;width:max-content;max-width:min(90vw,620px);overflow-wrap:anywhere;z-index:5}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast.error{border-color:#94665c;background:#2b1b1b;color:#f2c5bd}
+.skip-link{position:fixed;top:8px;left:8px;transform:translateY(-150%);padding:12px 16px;background:#8ee2cb;color:#0b1115;border-radius:8px;z-index:10;min-height:44px}
+.skip-link:focus{transform:none}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(min-width:1100px){.account-card{grid-template-columns:36px minmax(150px,1fr) minmax(125px,.8fr) auto}.account-actions{grid-column:auto;max-width:345px;justify-content:flex-end}}
+@media(max-width:760px){.shell{padding:0 20px}.intro{padding:55px 0 48px}.account-card{grid-template-columns:36px minmax(0,1fr);gap:12px;padding:14px}.balance{grid-column:2;text-align:left}.balance strong{font-size:15px}.account-actions{grid-column:1/-1;padding-top:4px;border-top:1px solid #ffffff12}.add-card{display:grid;grid-template-columns:34px minmax(0,1fr)}.add-copy{grid-column:2}.add-card input{grid-column:1/-1;width:100%;font-size:16px}.add-card .button{grid-column:1/-1}.section-heading h2{font-size:21px}.rotation-note{align-items:flex-start}footer{flex-direction:column;gap:9px}.task-card{flex-wrap:wrap}.task-copy{flex-basis:100%}.task-status{margin-right:auto}.local-indicator{font-size:11px;letter-spacing:.5px}}
+@media(max-width:400px){.shell{padding:0 16px}.section-heading{align-items:flex-start;flex-direction:column;gap:12px}.intro h1{font-size:38px}.account-actions{gap:2px}.icon-button{padding:8px 9px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+@media(forced-colors:active){.state-dot,.pulse,.note-dot{background:CanvasText}.button,.icon-button,.add-card input{border:1px solid ButtonText}.lock-icon,.lock-icon::before{border-color:CanvasText}}

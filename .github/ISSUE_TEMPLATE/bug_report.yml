@@ -1,0 +1,25 @@
+name: Bug report
+description: Report a reproducible Meshy Desk problem without private account data.
+body:
+  - type: markdown
+    attributes:
+      value: 'Do not include credentials, cookies, signed URLs, account records or private screenshots. For security issues, follow SECURITY.md.'
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: Windows, Node.js, Chrome, OpenCode and Meshy Desk versions or commit.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction
+      description: Steps and command, expected result, actual result and a redacted error.
+    validations:
+      required: true
+  - type: textarea
+    id: checks
+    attributes:
+      label: Local checks
+      description: Relevant test results and whether the problem uses hosted MCP or the experimental website bridge.

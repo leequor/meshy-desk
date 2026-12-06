@@ -1,0 +1,1859 @@
+{
+  "tools": [
+    {
+      "name": "animate_model",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "request_id": {
+            "type": "string"
+          },
+          "task_id": {
+            "type": "string"
+          },
+          "action_ids": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "minItems": 1,
+            "maxItems": 10,
+            "uniqueItems": true
+          },
+          "motion_task_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "request_id",
+          "task_id"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "task_id": {
+            "type": "string"
+          },
+          "task_type": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "task_id",
+          "task_type",
+          "status"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "check_rigging",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "request_id": {
+            "type": "string"
+          },
+          "task_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "request_id",
+          "task_id"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "task_id": {
+            "type": "string"
+          },
+          "task_type": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "task_id",
+          "task_type",
+          "status"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "create_upload",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "purpose": {
+            "type": "string",
+            "enum": [
+              "image",
+              "model"
+            ]
+          },
+          "format": {
+            "type": "string",
+            "enum": [
+              "jpeg",
+              "jpg",
+              "png",
+              "webp",
+              "fbx",
+              "glb",
+              "gltf",
+              "obj",
+              "stl"
+            ]
+          },
+          "size_bytes": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "purpose",
+          "format",
+          "size_bytes"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "upload_id": {
+            "type": "string"
+          },
+          "purpose": {
+            "type": "string"
+          },
+          "upload_url": {
+            "type": "string"
+          },
+          "upload_method": {
+            "type": "string"
+          },
+          "upload_headers": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "upload_expires_at": {
+            "type": "integer"
+          },
+          "expires_at": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "upload_id",
+          "purpose",
+          "upload_url",
+          "upload_method",
+          "upload_headers",
+          "upload_expires_at",
+          "expires_at"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "download_model",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "task_id": {
+            "type": "string"
+          },
+          "format": {
+            "type": "string",
+            "enum": [
+              "glb",
+              "fbx",
+              "obj",
+              "usdz",
+              "stl",
+              "3mf",
+              "blend"
+            ]
+          },
+          "animation": {
+            "type": "string",
+            "enum": [
+              "walking",
+              "running"
+            ]
+          }
+        },
+        "required": [
+          "task_id",
+          "format"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "url"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_balance",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "balance": {
+            "type": "integer"
+          },
+          "prices": {
+            "type": "object",
+            "properties": {
+              "text_to_3d_preview": {
+                "type": "integer"
+              },
+              "text_to_3d_refine": {
+                "type": "integer"
+              },
+              "image_to_3d": {
+                "type": "integer"
+              },
+              "image_to_3d_untextured": {
+                "type": "integer"
+              },
+              "text_to_image": {
+                "type": "integer"
+              },
+              "image_to_image": {
+                "type": "integer"
+              },
+              "texture": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "geometry": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "integer"
+                }
+              },
+              "geometry_resolution": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "integer"
+                }
+              }
+            },
+            "required": [
+              "text_to_3d_preview",
+              "text_to_3d_refine",
+              "image_to_3d",
+              "image_to_3d_untextured",
+              "text_to_image",
+              "image_to_image",
+              "texture",
+              "geometry",
+              "geometry_resolution"
+            ],
+            "additionalProperties": false
+          },
+          "downloads": {
+            "type": [
+              "null",
+              "object"
+            ],
+            "properties": {
+              "plan": {
+                "type": "string"
+              },
+              "unlimited": {
+                "type": "boolean"
+              },
+              "period_left": {
+                "type": "integer"
+              },
+              "period_limit": {
+                "type": "integer"
+              },
+              "period_end": {
+                "type": "string"
+              },
+              "extra_left": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "plan",
+              "unlimited",
+              "period_left",
+              "period_limit",
+              "extra_left"
+            ],
+            "additionalProperties": false
+          },
+          "other_prices": {
+            "type": [
+              "null",
+              "object"
+            ],
+            "properties": {
+              "remesh_model": {
+                "type": [
+                  "null",
+                  "integer"
+                ]
+              },
+              "check_rigging": {
+                "type": [
+                  "null",
+                  "integer"
+                ]
+              },
+              "rig_model": {
+                "type": [
+                  "null",
+                  "integer"
+                ]
+              },
+              "animate_model": {
+                "type": [
+                  "null",
+                  "integer"
+                ]
+              },
+              "text_to_motion": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "integer"
+                }
+              },
+              "image_to_relief": {
+                "type": [
+                  "null",
+                  "integer"
+                ]
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "balance",
+          "prices"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_task",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "task_id": {
+            "type": "string"
+          },
+          "task_type": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "task_id"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "task_id": {
+            "type": "string"
+          },
+          "task_type": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "progress": {
+            "type": "integer"
+          },
+          "created_at": {
+            "type": "integer"
+          },
+          "prompt": {
+            "type": "string"
+          },
+          "thumbnail_url": {
+            "type": "string"
+          },
+          "error": {
+            "type": "string"
+          },
+          "refinable": {
+            "type": "boolean"
+          },
+          "textured": {
+            "type": "boolean"
+          },
+          "texturable": {
+            "type": "boolean"
+          },
+          "image_urls": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string"
+            }
+          },
+          "formats": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string"
+            }
+          },
+          "preview_glb_url": {
+            "type": "string"
+          },
+          "preview_model_url": {
+            "type": "string"
+          },
+          "source_image_url": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "texture_prompt": {
+            "type": "string"
+          },
+          "license": {
+            "type": "string"
+          },
+          "size": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "number"
+            }
+          },
+          "model_type": {
+            "type": "string"
+          },
+          "ai_model": {
+            "type": "string"
+          },
+          "texture_ai_model": {
+            "type": "string"
+          },
+          "geometry_resolution": {
+            "type": "string"
+          },
+          "versions": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "object",
+              "properties": {
+                "task_id": {
+                  "type": "string"
+                },
+                "status": {
+                  "type": "string"
+                },
+                "textured": {
+                  "type": "boolean"
+                },
+                "thumbnail_url": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "task_id",
+                "status",
+                "textured"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "ui_enabled": {
+            "type": "boolean"
+          },
+          "rigging_check": {
+            "type": [
+              "null",
+              "object"
+            ],
+            "properties": {
+              "riggable": {
+                "type": "boolean"
+              },
+              "animation_type": {
+                "type": "string"
+              },
+              "animatable": {
+                "type": "boolean"
+              },
+              "reasons": {
+                "type": [
+                  "null",
+                  "array"
+                ],
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "code",
+                    "message"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "riggable",
+              "animation_type",
+              "animatable",
+              "reasons"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "task_id",
+          "task_type",
+          "status",
+          "progress",
+          "refinable",
+          "textured",
+          "texturable",
+          "ui_enabled"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "image_to_3d",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "request_id": {
+            "type": "string"
+          },
+          "image_url": {
+            "type": "string"
+          },
+          "image_file": {
+            "type": "object",
+            "properties": {
+              "download_url": {
+                "type": "string"
+              },
+              "file_id": {
+                "type": "string"
+              },
+              "mime_type": {
+                "type": "string"
+              },
+              "file_name": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "download_url",
+              "file_id"
+            ]
+          },
+          "should_texture": {
+            "type": [
+              "null",
+              "boolean"
+            ]
+          },
+          "ai_model": {
+            "type": "string",
+            "enum": [
+              "latest",
+              "meshy-7.1",
+              "meshy-7",
+              "meshy-6",
+              "meshy-6-lite",
+              "meshy-t2.5",
+              "meshy-t2"
+            ]
+          },
+          "topology": {
+            "type": "string"
+          },
+          "texture_prompt": {
+            "type": "string"
+          },
+          "enable_pbr": {
+            "type": [
+              "null",
+              "boolean"
+            ]
+          },
+          "should_remesh": {
+            "type": [
+              "null",
+              "boolean"
+            ]
+          },
+          "geometry_resolution": {
+            "type": "string"
+          },
+          "image_upload_id": {
+            "type": "string"
+          },
+          "texture_model": {
+            "type": "string",
+            "enum": [
+              "meshy-7",
+              "meshy-n1",
+              "meshy-6-lite"
+            ]
+          },
+          "target_polycount": {
+            "type": [
+              "null",
+              "integer"
+            ]
+          },
+          "pose_mode": {
+            "type": "string",
+            "enum": [
+              "t-pose",
+              "a-pose"
+            ]
+          }
+        },
+        "required": [
+          "request_id"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "task_id": {
+            "type": "string"
+          },
+          "task_type": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "task_id",
+          "task_type",
+          "status"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "image_to_image",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "request_id": {
+            "type": "string"
+          },
+          "prompt": {
+            "type": "string"
+          },
+          "image_url": {
+            "type": "string"
+          },
+          "image_file": {
+            "type": "object",
+            "properties": {
+              "download_url": {
+                "type": "string"
+              },
+              "file_id": {
+                "type": "string"
+              },
+              "mime_type": {
+                "type": "string"
+              },
+              "file_name": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "download_url",
+              "file_id"
+            ]
+          },
+          "aspect_ratio": {
+            "type": "string",
+            "enum": [
+              "1:1",
+              "16:9",
+              "9:16",
+              "4:3",
+              "3:4",
+              "3:2",
+              "2:3"
+            ]
+          },
+          "image_upload_id": {
+            "type": "string"
+          },
+          "ai_model": {
+            "type": "string",
+            "enum": [
+              "nano-banana",
+              "nano-banana-2",
+              "nano-banana-2-lite",
+              "nano-banana-2-1",
+              "nano-banana-pro"
+            ]
+          }
+        },
+        "required": [
+          "request_id",
+          "prompt"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "task_id": {
+            "type": "string"
+          },
+          "task_type": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "task_id",
+          "task_type",
+          "status"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "image_to_relief",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "request_id": {
+            "type": "string"
+          },
+          "image_url": {
+            "type": "string"
+          },
+          "image_file": {
+            "type": "object",
+            "properties": {
+              "download_url": {
+                "type": "string"
+              },
+              "file_id": {
+                "type": "string"
+              },
+              "mime_type": {
+                "type": "string"
+              },
+              "file_name": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "download_url",
+              "file_id"
+            ]
+          },
+          "variant": {
+            "type": "string",
+            "enum": [
+              "low",
+              "high"
+            ]
+          },
+          "size_mm": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "minimum": 20,
+            "maximum": 250
+          },
+          "carving_mode": {
+            "type": "string",
+            "enum": [
+              "emboss",
+              "engrave"
+            ]
+          },
+          "carving_depth_mm": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "minimum": 0,
+            "maximum": 60
+          },
+          "remove_base": {
+            "type": [
+              "null",
+              "boolean"
+            ]
+          },
+          "base_thickness_mm": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "minimum": 0,
+            "maximum": 10
+          },
+          "bend_mode": {
+            "type": "string",
+            "enum": [
+              "off",
+              "convex",
+              "concave"
+            ]
+          },
+          "bend_axis": {
+            "type": "string",
+            "enum": [
+              "xz",
+              "yz"
+            ]
+          },
+          "bend_angle": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "minimum": 0,
+            "maximum": 360
+          },
+          "color_mapping": {
+            "type": [
+              "null",
+              "boolean"
+            ]
+          },
+          "target_formats": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string",
+              "enum": [
+                "glb",
+                "obj",
+                "fbx",
+                "stl",
+                "usdz"
+              ]
+            }
+          },
+          "image_upload_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "request_id"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "task_id": {
+            "type": "string"
+          },
+          "task_type": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "task_id",
+          "task_type",
+          "status"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "list_animations",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "search": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "sub_category": {
+            "type": "string"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200
+          },
+          "rig_type": {
+            "type": "string",
+            "enum": [
+              "biped",
+              "quadruped"
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "animations": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "object",
+              "properties": {
+                "action_id": {
+                  "type": "integer"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "category": {
+                  "type": "string"
+                },
+                "sub_category": {
+                  "type": "string"
+                },
+                "preview_url": {
+                  "type": "string"
+                },
+                "rig_type": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "action_id",
+                "name",
+                "category",
+                "sub_category",
+                "preview_url",
+                "rig_type"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "total": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "animations",
+          "total"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "list_tasks",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "models",
+              "images"
+            ]
+          },
+          "filter": {
+            "type": "string",
+            "enum": [
+              "all",
+              "untextured",
+              "textured"
+            ]
+          },
+          "page": {
+            "type": "integer"
+          },
+          "page_size": {
+            "type": "integer"
+          }
+        },
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "tasks": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "object",
+              "properties": {
+                "task_id": {
+                  "type": "string"
+                },
+                "task_type": {
+                  "type": "string"
+                },
+                "status": {
+                  "type": "string"
+                },
+                "progress": {
+                  "type": "integer"
+                },
+                "created_at": {
+                  "type": "integer"
+                },
+                "prompt": {
+                  "type": "string"
+                },
+                "thumbnail_url": {
+                  "type": "string"
+                },
+                "error": {
+                  "type": "string"
+                },
+                "refinable": {
+                  "type": "boolean"
+                },
+                "textured": {
+                  "type": "boolean"
+                },
+                "texturable": {
+                  "type": "boolean"
+                },
+                "image_urls": {
+                  "type": [
+                    "null",
+                    "array"
+                  ],
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "formats": {
+                  "type": [
+                    "null",
+                    "array"
+                  ],
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "preview_glb_url": {
+                  "type": "string"
+                },
+                "preview_model_url": {
+                  "type": "string"
+                },
+                "source_image_url": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "texture_prompt": {
+                  "type": "string"
+                },
+                "license": {
+                  "type": "string"
+                },
+                "size": {
+                  "type": [
+                    "null",
+                    "array"
+                  ],
+                  "items": {
+                    "type": "number"
+                  }
+                },
+                "model_type": {
+                  "type": "string"
+                },
+                "ai_model": {
+                  "type": "string"
+                },
+                "texture_ai_model": {
+                  "type": "string"
+                },
+                "geometry_resolution": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "task_id",
+                "task_type",
+                "status",
+                "progress",
+                "refinable",
+                "textured",
+                "texturable"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "total": {
+            "type": "integer"
+          },
+          "page": {
+            "type": "integer"
+          },
+          "page_size": {
+            "type": "integer"
+          },
+          "ui_enabled": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "tasks",
+          "total",
+          "page",
+          "page_size",
+          "ui_enabled"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "multi_image_to_3d",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "request_id": {
+            "type": "string"
+          },
+          "image_urls": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string"
+            },
+            "minItems": 2,
+            "maxItems": 4
+          },
+          "should_texture": {
+            "type": [
+              "null",
+              "boolean"
+            ]
+          },
+          "ai_model": {
+            "type": "string",
+            "enum": [
+              "latest",
+              "meshy-7",
+              "meshy-6",
+              "meshy-6-lite"
+            ]
+          },
+          "topology": {
+            "type": "string",
+            "enum": [
+              "quad",
+              "triangle"
+            ]
+          },
+          "target_polycount": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "minimum": 100,
+            "maximum": 300000
+          },
+          "should_remesh": {
+            "type": [
+              "null",
+              "boolean"
+            ]
+          },
+          "texture_prompt": {
+            "type": "string"
+          },
+          "enable_pbr": {
+            "type": [
+              "null",
+              "boolean"
+            ]
+          },
+          "image_upload_ids": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string"
+            },
+            "minItems": 2,
+            "maxItems": 4
+          },
+          "pose_mode": {
+            "type": "string",
+            "enum": [
+              "t-pose",
+              "a-pose"
+            ]
+          }
+        },
+        "required": [
+          "request_id"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "task_id": {
+            "type": "string"
+          },
+          "task_type": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "task_id",
+          "task_type",
+          "status"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "remesh_model",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "request_id": {
+            "type": "string"
+          },
+          "task_id": {
+            "type": "string"
+          },
+          "topology": {
+            "type": "string",
+            "enum": [
+              "triangle",
+              "quad"
+            ]
+          },
+          "target_polycount": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "minimum": 100,
+            "maximum": 300000
+          }
+        },
+        "required": [
+          "request_id",
+          "task_id"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "task_id": {
+            "type": "string"
+          },
+          "task_type": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "task_id",
+          "task_type",
+          "status"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "rig_model",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "request_id": {
+            "type": "string"
+          },
+          "task_id": {
+            "type": "string"
+          },
+          "height_meters": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "exclusiveMinimum": 0
+          },
+          "skeleton_template": {
+            "type": "string",
+            "enum": [
+              "meshyrig",
+              "mixamo",
+              "ue5_mannequin",
+              "max_biped",
+              "unity_humanoid",
+              "maya_human_ik",
+              "blender_rigify_basic_human",
+              "cc5_hd_neutral_base",
+              "daz_genesis9"
+            ]
+          },
+          "include_fingers": {
+            "type": [
+              "null",
+              "boolean"
+            ]
+          },
+          "animation_type": {
+            "type": "string",
+            "enum": [
+              "biped",
+              "quadruped"
+            ]
+          }
+        },
+        "required": [
+          "request_id",
+          "task_id"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "task_id": {
+            "type": "string"
+          },
+          "task_type": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "task_id",
+          "task_type",
+          "status"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "text_to_3d_preview",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "request_id": {
+            "type": "string"
+          },
+          "prompt": {
+            "type": "string"
+          },
+          "ai_model": {
+            "type": "string",
+            "enum": [
+              "latest",
+              "meshy-7.1",
+              "meshy-7",
+              "meshy-6",
+              "meshy-6-lite",
+              "meshy-t2.5",
+              "meshy-t2"
+            ]
+          },
+          "topology": {
+            "type": "string"
+          },
+          "target_polycount": {
+            "type": [
+              "null",
+              "integer"
+            ]
+          },
+          "should_remesh": {
+            "type": [
+              "null",
+              "boolean"
+            ]
+          },
+          "geometry_resolution": {
+            "type": "string"
+          },
+          "pose_mode": {
+            "type": "string",
+            "enum": [
+              "t-pose",
+              "a-pose"
+            ]
+          }
+        },
+        "required": [
+          "request_id",
+          "prompt"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "task_id": {
+            "type": "string"
+          },
+          "task_type": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "task_id",
+          "task_type",
+          "status"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "text_to_3d_refine",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "request_id": {
+            "type": "string"
+          },
+          "preview_task_id": {
+            "type": "string"
+          },
+          "ai_model": {
+            "type": "string"
+          },
+          "enable_pbr": {
+            "type": [
+              "null",
+              "boolean"
+            ]
+          },
+          "texture_prompt": {
+            "type": "string"
+          },
+          "texture_image_url": {
+            "type": "string"
+          },
+          "texture_resolution": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "request_id",
+          "preview_task_id"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "task_id": {
+            "type": "string"
+          },
+          "task_type": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "task_id",
+          "task_type",
+          "status"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "text_to_image",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "request_id": {
+            "type": "string"
+          },
+          "prompt": {
+            "type": "string"
+          },
+          "aspect_ratio": {
+            "type": "string",
+            "enum": [
+              "1:1",
+              "16:9",
+              "9:16",
+              "4:3",
+              "3:4",
+              "3:2",
+              "2:3"
+            ]
+          },
+          "ai_model": {
+            "type": "string",
+            "enum": [
+              "nano-banana",
+              "nano-banana-2",
+              "nano-banana-2-lite",
+              "nano-banana-2-1",
+              "nano-banana-pro"
+            ]
+          }
+        },
+        "required": [
+          "request_id",
+          "prompt"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "task_id": {
+            "type": "string"
+          },
+          "task_type": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "task_id",
+          "task_type",
+          "status"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "text_to_motion",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "request_id": {
+            "type": "string"
+          },
+          "prompt": {
+            "type": "string",
+            "maxLength": 400
+          },
+          "duration": {
+            "type": "number",
+            "multipleOf": 0.5,
+            "minimum": 2,
+            "maximum": 10
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "prime",
+              "swift"
+            ]
+          }
+        },
+        "required": [
+          "request_id",
+          "prompt",
+          "duration"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "task_id": {
+            "type": "string"
+          },
+          "task_type": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "task_id",
+          "task_type",
+          "status"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "texture_model",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "request_id": {
+            "type": "string"
+          },
+          "task_id": {
+            "type": "string"
+          },
+          "ai_model": {
+            "type": "string"
+          },
+          "texture_prompt": {
+            "type": "string"
+          },
+          "texture_image_url": {
+            "type": "string"
+          },
+          "enable_pbr": {
+            "type": [
+              "null",
+              "boolean"
+            ]
+          },
+          "texture_resolution": {
+            "type": "string"
+          },
+          "texture_image_urls": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "maxItems": 4
+          },
+          "model_upload_id": {
+            "type": "string"
+          },
+          "texture_image_upload_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "request_id"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "task_id": {
+            "type": "string"
+          },
+          "task_type": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "task_id",
+          "task_type",
+          "status"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    }
+  ]
+}

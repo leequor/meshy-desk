@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="620" viewBox="0 0 1120 620" role="img" aria-labelledby="title description">
+  <title id="title">Meshy Desk architecture</title>
+  <desc id="description">OpenCode V2 sends approved MCP requests to one local Meshy Desk broker. The broker routes work to the Meshy hosted service or experimental website bridge, keeps credentials and recovery state local, serves a loopback dashboard, and saves original assets and separate Roblox copies. Account balances are separate.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth">
+      <path d="M0 0L8 4L0 8Z" fill="#365f7a"/>
+    </marker>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #1a2e3a; }
+      .heading { font-size: 27px; font-weight: 700; }
+      .subheading { font-size: 17px; fill: #52616b; }
+      .card { fill: #fff; stroke: #c7d2d8; stroke-width: 1.5; }
+      .broker { fill: #edf7f2; stroke: #427f64; stroke-width: 2; }
+      .experimental { fill: #fff8ec; stroke: #a37528; stroke-width: 1.5; }
+      .name { font-size: 19px; font-weight: 650; }
+      .body { font-size: 15px; }
+      .label { font-size: 13px; fill: #52616b; }
+      .route { fill: none; stroke: #365f7a; stroke-width: 2; marker-end: url(#arrow); }
+      .website-route { stroke-dasharray: 6 5; }
+    </style>
+  </defs>
+  <rect width="1120" height="620" rx="16" fill="#f7fafb"/>
+  <text x="32" y="44" class="heading">How Meshy Desk connects</text>
+  <text x="32" y="75" class="subheading">One local broker. Each Meshy account keeps its own credits.</text>
+
+  <path d="M268 204H390" class="route"/>
+  <text x="296" y="184" class="label">stdio</text>
+  <path d="M690 172H750V138H812" class="route"/>
+  <path d="M690 252H812" class="route website-route"/>
+  <path d="M268 492H328V266H390" class="route"/>
+  <text x="284" y="371" class="label">loopback</text>
+  <path d="M540 304V432" class="route"/>
+  <text x="555" y="374" class="label">save state</text>
+  <path d="M654 304V394H950V432" class="route"/>
+  <text x="764" y="383" class="label">save outputs</text>
+
+  <rect x="32" y="142" width="236" height="128" rx="12" class="card"/>
+  <text x="52" y="175" class="name">OpenCode V2</text>
+  <text x="52" y="206" class="body">Your request + native approval</text>
+  <text x="52" y="231" class="body">MCP 2026-07-28</text>
+  <text x="52" y="253" class="label">One pooled connection</text>
+
+  <rect x="390" y="130" width="300" height="174" rx="12" class="broker"/>
+  <text x="412" y="166" class="name">Meshy Desk broker</text>
+  <text x="412" y="199" class="body">Select an eligible account</text>
+  <text x="412" y="225" class="body">Preserve exact options + ownership</text>
+  <text x="412" y="251" class="body">Record uncertain submissions</text>
+  <text x="412" y="282" class="label">13 local MCP tools</text>
+
+  <rect x="812" y="96" width="276" height="96" rx="12" class="card"/>
+  <text x="832" y="130" class="name">Meshy hosted MCP</text>
+  <text x="832" y="160" class="body">19 known functions; live catalogue</text>
+  <text x="832" y="181" class="label">Each account authorizes its own work</text>
+
+  <rect x="812" y="222" width="276" height="136" rx="12" class="experimental"/>
+  <text x="832" y="255" class="name">Meshy website bridge</text>
+  <text x="832" y="285" class="body">Connect Agent: same identity</text>
+  <text x="832" y="311" class="body">Sunburst, Agent, Creative images</text>
+  <text x="832" y="339" class="label">Experimental; upstream may change</text>
+
+  <rect x="32" y="432" width="236" height="122" rx="12" class="card"/>
+  <text x="52" y="467" class="name">Local dashboard</text>
+  <text x="52" y="496" class="body">Accounts, balances, queue</text>
+  <text x="52" y="523" class="body">127.0.0.1 · dynamic port</text>
+
+  <rect x="390" y="432" width="300" height="122" rx="12" class="card"/>
+  <text x="412" y="467" class="name">Private local state</text>
+  <text x="412" y="496" class="body">Credential Manager: tokens + cookies</text>
+  <text x="412" y="523" class="body">AppData: ownership, recovery, queue</text>
+
+  <rect x="812" y="432" width="276" height="122" rx="12" class="card"/>
+  <text x="832" y="467" class="name">Local asset files</text>
+  <text x="832" y="496" class="body">Original + separate Roblox copy</text>
+  <text x="832" y="523" class="body">Exports can use download allowance</text>
+
+  <text x="32" y="593" class="label">OAuth callback: 127.0.0.1:43173 · one broker at a time · OpenCode manages the process</text>
+</svg>

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <title>Meshy Desk — local account manager</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#accounts-title">Skip to accounts</a>
+    <div class="shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="Meshy Desk home"><span class="brand-mark">M</span><span>meshy<span class="brand-light">desk</span></span></a>
+        <div class="local-indicator"><span class="pulse" aria-hidden="true"></span><span id="activity" role="status">RUNNING LOCALLY</span></div>
+      </header>
+
+      <main>
+        <section class="intro">
+          <div class="eyebrow">YOUR ACCOUNTS, IN YOUR ORDER</div>
+          <h1>One desk for<br><span>every Meshy account.</span></h1>
+          <p class="lede">Manage sign-ins and balances here. Ask OpenCode for Meshy images, models, textures or animations; it will select an account and show the credit estimate before you approve the job.</p>
+          <div class="intro-meta"><span class="lock-icon" aria-hidden="true"></span> Account tokens stay in Windows Credential Manager. This page is only available on this computer.</div>
+        </section>
+
+        <section class="account-section" aria-labelledby="accounts-title">
+          <div class="section-heading">
+            <div><div class="eyebrow">ACCOUNT ROTATION</div><h2 id="accounts-title">Your accounts <span id="account-count" class="count">0</span></h2></div>
+             <button class="button button-quiet" id="refresh-all" type="button">Refresh balances</button><!-- design-qa: allow BUTTON_NO_ACTION (wired in app.js) -->
+          </div>
+
+          <div id="account-error" class="section-error" role="alert" hidden><span></span><button class="button button-quiet" id="retry-accounts" type="button">Try again</button></div><!-- design-qa: allow BUTTON_NO_ACTION (wired in app.js) -->
+          <div id="account-list" class="account-list" aria-busy="true"><p class="empty-tasks">Loading your accounts…</p></div>
+
+          <form id="connect-form" class="add-card">
+            <div class="add-symbol" aria-hidden="true"></div>
+            <div class="add-copy"><strong>Add a Meshy account</strong><span>Sign in securely through Meshy. No API key needed.</span></div>
+            <label class="sr-only" for="account-label">Account name</label>
+            <input id="account-label" name="label" maxlength="80" placeholder="e.g. Studio account" autocomplete="off" required>
+            <button class="button button-primary" type="submit">Connect account</button>
+          </form>
+
+          <form id="alias-connect-form" class="alias-card">
+            <label for="alias-email">Connect an existing Meshy email</label>
+            <div class="alias-address"><input id="alias-email" type="email" name="email" maxlength="80" placeholder="you+studio@example.com" autocomplete="email" autocapitalize="off" spellcheck="false" aria-describedby="alias-help" required></div>
+            <button class="button button-quiet" type="submit">Connect email</button>
+            <p id="alias-help">Enter your full address, including any +alias. Sign into that Meshy account once. This names the pool entry; it does not register an account or share credits.</p>
+          </form>
+
+          <div id="sign-in-panel" class="sign-in-panel" role="status" hidden><p id="sign-in-message"></p><a id="sign-in-link" class="button button-quiet" target="_blank" rel="noopener noreferrer">Continue Meshy sign-in</a></div>
+
+          <p class="rotation-note"><span class="note-dot"></span> Chat requests use the first connected, enabled account with enough credits for the complete job. Balances are separate — they are never pooled.</p>
+        </section>
+
+        <section class="downloads-section" aria-labelledby="downloads-title">
+          <div class="section-heading">
+            <div><div class="eyebrow">LOCAL OUTPUTS</div><h2 id="downloads-title">Automatic downloads</h2></div>
+            <label class="download-toggle"><input id="downloads-enabled" type="checkbox"><span>Save new outputs automatically</span></label>
+          </div>
+          <p class="download-note">Images save directly. Models use official exports when available, or the original account’s linked browser viewer with Roblox texture cleanup.</p>
+          <p class="download-note"><a href="/meshy-desk-roblox.user.js" target="_blank" rel="noopener noreferrer">Install or update Meshy Desk Roblox Export for Tampermonkey</a>. Disable older capture scripts, choose Capture in Meshy on a completed model, and save the companion’s files to the browser capture folder below. Capture uses your normal browser’s signed-in account.</p>
+          <form id="capture-folder-form" class="download-destination">
+            <label for="capture-directory">Browser capture folder</label>
+            <input id="capture-directory" type="text" required autocomplete="off" spellcheck="false" placeholder="Your browser’s Downloads folder" aria-describedby="capture-folder-help">
+            <button class="button button-quiet" type="submit">Save capture folder</button>
+          </form>
+          <p id="capture-folder-help" class="download-note">Use your browser’s actual download location, including a redirected Downloads folder. Meshy Desk watches only task-tagged companion GLBs there. This setting persists after restart.</p>
+          <div class="download-destination"><span>Destination</span><code id="download-directory">Loading…</code><button class="button button-quiet" id="copy-download-directory" type="button">Copy path</button></div>
+          <p id="download-summary" class="download-summary" role="status" aria-live="polite">Checking background queue…</p>
+          <div id="capture-panel" class="sign-in-panel" role="status" hidden><p id="capture-message"></p><a id="capture-link" class="button button-quiet" target="_blank" rel="noopener noreferrer">Continue capture in Meshy</a></div>
+        </section>
+
+        <section class="tasks-section" aria-labelledby="tasks-title">
+          <div class="section-heading">
+            <div><div class="eyebrow">GENERATED IN MESHY</div><h2 id="tasks-title">Recent tasks</h2></div>
+            <button class="button button-quiet" id="refresh-tasks" type="button">Refresh status</button><!-- design-qa: allow BUTTON_NO_ACTION (wired in app.js) -->
+          </div>
+          <div id="task-error" class="section-error" role="alert" hidden><span></span><button class="button button-quiet" id="retry-tasks" type="button">Try again</button></div><!-- design-qa: allow BUTTON_NO_ACTION (wired in app.js) -->
+          <div id="task-list" class="task-list" aria-busy="true"><p class="empty-tasks">Loading recent tasks…</p></div>
+          <p class="rotation-note">Tasks stay in the Meshy account that created them. Save a completed older task locally from its card.</p>
+        </section>
+
+        <noscript><p class="section-error">Enable JavaScript to manage accounts in this local dashboard.</p></noscript>
+
+        <footer><span>MESHY DESK · LOCAL FIRST</span><span>Generation always requires your confirmation in OpenCode.</span></footer>
+      </main>
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    </div>
+  </body>
+</html>

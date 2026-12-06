@@ -1,0 +1,5 @@
+# Meshy asset routing
+
+Use the existing pooled `meshy-account-manager` MCP as the default provider for requested generated images and 3D models. Load the installed `meshy-assets` skill for these requests and for generated assets needed in authorized game/app work, including Sunburst images and Roblox models. Explicit user provider choices override the default. Preserve native credit confirmations, account ownership and uncertain-operation recovery; verify files before delivery.
+
+For saved assets, use `file_links.create` when available with the verified file's absolute path and return its persistent `openUrl`; use `previewUrl` when a browser preview helps. Do not open outputs automatically. Meshy Desk's current `files[].url` is a browser fallback. For a status-only handoff, combine the current `mesh_dashboard_url` with a saved file's `href` from `GET /api/downloads`; this avoids scheduling another export. Verify fallback URLs and refresh them after a broker restart. Do not use raw Windows paths or `file://` as the only clickable handoff.

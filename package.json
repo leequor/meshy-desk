@@ -1,0 +1,37 @@
+{
+  "name": "meshy-desk",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "description": "A local Windows Meshy account pool, asset dashboard and OpenCode MCP broker.",
+  "repository": { "type": "git", "url": "https://github.com/leequor/meshy-desk.git" },
+  "bugs": { "url": "https://github.com/leequor/meshy-desk/issues" },
+  "homepage": "https://github.com/leequor/meshy-desk#readme",
+  "keywords": ["meshy", "opencode", "mcp", "3d", "roblox", "sunburst"],
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node scripts/build-userscript.mjs",
+    "test": "npm run build && node --test --test-concurrency=1 dist/test/*.test.js test/*.test.mjs",
+    "start": "node dist/src/index.js",
+    "dashboard": "node scripts/open-dashboard.mjs",
+    "setup:opencode": "node scripts/setup-opencode.mjs",
+    "check:browser": "node scripts/check-dashboard.mjs && node scripts/check-userscript.mjs",
+    "check:stdio": "node scripts/check-stdio.mjs",
+    "check:release": "node scripts/check-release.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/client": "2.4.0",
+    "@modelcontextprotocol/server": "2.4.0",
+    "@napi-rs/keyring": "2.1.2",
+    "playwright-core": "1.64.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.4",
+    "jsonc-parser": "3.3.1",
+    "typescript": "7.0.2"
+  }
+}

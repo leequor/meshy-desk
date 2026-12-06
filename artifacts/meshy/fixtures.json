@@ -1,0 +1,8 @@
+{
+  "source": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/Fox/glTF-Binary/Fox.glb",
+  "attribution": "THIRD_PARTY_NOTICES.md",
+  "files": [
+    { "file": "khronos-fox-original.glb", "bytes": 162852, "sha256": "d97044e701822bac5a62696459b27d7b375aada5de8574ed4362edbba94771f7" },
+    { "file": "khronos-fox-roblox.glb", "bytes": 266684, "sha256": "dde19755147ce3ed64edc72b6f4d50c75eebb890838c37f866d45f574e01a9a0" }
+  ]
+}
