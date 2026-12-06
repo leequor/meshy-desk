@@ -209,6 +209,20 @@ test("saved images open from chat links while models download and cross-site rea
   assert.equal((await http(`${app.url}/api/accounts`, { headers: { "Sec-Fetch-Site": "cross-site", "Sec-Fetch-Mode": "navigate", "Sec-Fetch-Dest": "document", "Sec-Fetch-User": "?1" } })).status, 403)
 })
 
+test("saved-file delivery accepts equivalent Windows path spelling while enforcing the canonical task directory", async t => {
+  if (process.platform !== "win32") return
+  const app = await fixture(t), account = await app.accounts.add("Fixture")
+  const state = JSON.parse((await http(`${app.url}/api/downloads`)).text)
+  const folder = join(state.directory, account.id, "case-task"), content = "canonical-path-fixture"
+  await mkdir(folder, { recursive: true })
+  const path = join(folder, "CaseAsset.png")
+  await writeFile(path, content)
+  app.setDownloadJobs([{ taskId: "case-task", accountId: account.id, status: "saved", files: [{ path: path.toLowerCase(), bytes: Buffer.byteLength(content), sha256: createHash("sha256").update(content).digest("hex") }] }])
+  const reply = await http(`${app.url}/api/files/case-task/0`)
+  assert.equal(reply.status, 200)
+  assert.equal(reply.text, content)
+})
+
 test("browser capture queue returns a task-bound normal-browser link without weakening same-origin controls", async t => {
   const app = await fixture(t)
   const owner = await app.accounts.add("Owner")

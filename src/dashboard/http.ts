@@ -255,11 +255,12 @@ async function serveRecordedFile(response: ServerResponse, directory: string, jo
     const taskDirectory = await realpath(expectedDirectory)
     if (directoryInfo.isSymbolicLink() || taskDirectory !== expectedDirectory) throw new Error("Unsafe output directory")
     const recorded = resolve(file.path)
-    const rel = relative(expectedDirectory, recorded)
-    if (!rel || rel.includes(sep) || rel === ".." || resolve(expectedDirectory, rel) !== recorded) throw new Error("File is outside its task directory")
     const fileInfo = await lstat(recorded)
     const resolvedFile = await realpath(recorded)
-    if (!fileInfo.isFile() || fileInfo.isSymbolicLink() || resolvedFile !== recorded || fileInfo.size !== file.bytes) throw new Error("Unsafe output file")
+    // Windows may record a short user-profile path or different letter casing.
+    const rel = relative(expectedDirectory, resolvedFile)
+    if (!rel || rel.includes(sep) || rel === ".." || resolve(expectedDirectory, rel) !== resolvedFile) throw new Error("File is outside its task directory")
+    if (!fileInfo.isFile() || fileInfo.isSymbolicLink() || fileInfo.size !== file.bytes) throw new Error("Unsafe output file")
     const handle = await open(recorded, constants.O_RDONLY | (constants.O_NOFOLLOW ?? 0))
     let delivered = false
     try {
